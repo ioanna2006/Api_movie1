@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="movie3.css" type="text/css"/>
+    </head>
+    <body>
+        <img src="profil.png" id="profil" style="display:none">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" >
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">🎬Movies:</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+        <div id="top5"></div>
+
+            <li class="nav-item">
+            <a class="nav-link active" id="trend1" onclick="getMovies()" aria-current="page">Trending movies</a>
+            </li>
+
+            <li class="nav-item">
+            <a class="btn" 
+                style="background: transparent; border: none; color: #ffffff;" 
+                data-bs-toggle="offcanvas" 
+                href="#offcanvasExample" 
+                role="button" 
+                aria-controls="offcanvasExample">
+                Logged in
+            </a>
+            </li>
+            
+            <li class="nav-item">
+                <a class="nav-link active" id="trend2" onclick="topRated()" aria-current="page">Top Rated</a>
+            </li>
+
+            
+            <li class="nav-item">
+                <a class="nav-link active" id="trend3" onclick="upcomingMovies()" aria-current="page">Upcoming Movies</a>
+            </li>
+
+            <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Categories
+            </a>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" onclick="typeMovies('Action')">Action</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" onclick="typeMovies('Romance')">Romance</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" onclick="typeMovies('Thriller')">Thriller</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" onclick="typeMovies('Comedy')">Comedy</a></li>
+            </ul>
+        </li>
+        <li>
+            <a class="nav-link active" onclick="addFavorites()" id="addFavorites" aria-current="page" style="display:none">Liked Movies</a>
+        </li>
+
+
+        </ul>
+            <form class="d-flex" role="search">
+                <input type="text"  aria-label="Type a movie" id="form" class="form-control" placeholder="type a movie">
+                <span class="input-group-text" type="button" onclick="searchMovie()" id="basic-addon1">⌕</span>
+            </form>
+        </div>
+    </div>
+    </nav>
+
+    
+    <!-- spinner for loading -->
+    <div class="spinner-border" role="status" id="loadingSpinner" class="spinerLoader">
+        <span class="visually-hidden">Loading...</span>
+    </div>
+
+        <!-- container for hearts -->
+        <ul class="list-group" id="favoritesContainer" style="display:none">
+        </ul>
+
+
+        <div class="offcanvas offcanvas-start"  tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasExampleLabel"> Logged in users:</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="list-group" id="usersList">  </ul>
+            <div class="dropdown mt-3">
+            </div>
+
+            <button type="button"  class="btn btn-danger btn-sm float-end"  onclick="deleteLogin()">Delete</button>
+        </div>
+        </div>
+
+
+
+        <p class="title mb-3" id="movies1">Trending movies</p>
+        <p class="title mb-3"id="movies2"style="display:none"></p>
+        <p id="helloUser" class="user2"></p>
+        <p class="title mb-3"id="movies3"style="display:none"></p>
+
+
+        <div class="container py-4" id="template1">
+            <div id="movies" class="row g-4"></div>
+        </div>
+
+        <template id="movie-template">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                <img class="card-img-top" alt="">
+                <div class="card-body">
+                    <h5 class="card-title"></h5>
+                    <p class="overview card-text"></p>
+                    <p class="rating card-text"></p>
+
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16"  height="16"  fill="currentColor" id="hearts25" class="bi bi-heart" viewBox="0 0 16 16" >
+                        <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143q.09.083.176.171a3 3 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15"/>
+                    </svg>
+                    
+
+
+                    <button type="button" class="button" id="popBtn" data-bs-toggle="popover">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-exclamation-circle" id="circle" viewBox="0 0 16 16"> 
+                        <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16"/>
+                        <path d="M7.002 11a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 4.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
+                    </svg>                    
+                    </button>
+
+                </div>
+                </div>
+            </div>
+        </template>
+
+
+        <div id="modal" class="modal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create an account.</h5>
+                    <button type="button" onclick="closeAll()" class="btn-close" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form onsubmit="login(); return false;">
+                        <div class="mb-3">
+                            <label for="exampleInputEmail1" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp"  required>
+                            <div id="emailHelp" class="form-text">We'll never share your email with anyone else.</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="exampleInputEmail1" id="username" class="form-label">Username</label>
+                            <input type="text" class="form-control" id="exampleInputUsername" aria-describedby="emailHelp"  required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="exampleInputPassword1" class="form-label">Password</label>
+                            <input type="text" class="form-control" id="exampleInputPassword1"  required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="exampleCheck1"  required>
+                            <label class="form-check-label" for="exampleCheck1">I agree with the terms</label>
+                        </div>
+                     
+                        </div>
+                        <div class="modal-footer">
+                            <div class="modal-footer d-flex justify-content-between align-items-center w-100">
+                                <div>
+                                    <div id="Help" class="form-text mb-0">Already have an account?</div>
+                                    <a class="link-light link-offset-2 link-underline-opacity-25 link-underline-opacity-100-hover" id="login15" onclick="closeLogin()">Login</a>
+                                </div>
+                                <button type="submit" class="btn btn-light" style="display:block" id="but2">Create Account</button>
+                                </div>
+                                <div class="spinner-border" id="spinner" role="status" style="display:none">
+                                   <span class="visually-hidden">Loading...</span>
+                                </div>
+                        </div>
+                </form>
+                </div>
+            </div>
+        </div>
+
+    <div id="loader" class="text-center" style="display:none;">
+        <div class="spinner-border" role="status"></div>
+    </div>
+
+
+
+        <div id="modal2" class="modal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Login</h5>
+                    <button type="button" onclick="closeAll()" class="btn-close" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form onsubmit="login2(); return false;">
+                        <div class="mb-3">
+                            <label for="exampleInputEmail1" id="username2" class="form-label">Username</label>
+                            <input type="text" class="form-control" id="exampleInputUsername2" aria-describedby="emailHelp"  required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="exampleInputPassword1" class="form-label">Password</label>
+                            <input type="text" class="form-control" id="exampleInputPassword1"  required>
+                        </div>
+                        </div>
+                        <div class="modal-footer" style="display:block" id="but3">
+                            <button type="submit" class="btn btn-light">Login</button>
+                        </div>
+                        <div class="spinner-border" id="spinner2" role="status" style="display:none">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                </form>
+
+
+                <div class="modal fade" tabindex="-1" id="overview">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title"></h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p></p>
+                    </div>
+                    </div>
+                </div>
+                </div>
+
+
+            <svg xmlns="http://www.w3.org/2000/svg"  onclick="lessPage()" id="leftbtn" width="35" height="35" fill="currentColor" class="bi bi-caret-left" viewBox="0 0 16 16">
+            <path d="M10 12.796V3.204L4.519 8zm-.659.753-5.48-4.796a1 1 0 0 1 0-1.506l5.48-4.796A1 1 0 0 1 11 3.204v9.592a1 1 0 0 1-1.659.753"/>
+            </svg>
+                        
+            <svg xmlns="http://www.w3.org/2000/svg" width="35" onclick="plusPage()" id="rightbtn" height="35" fill="currentColor" class="bi bi-caret-right" viewBox="0 0 16 16">
+            <path d="M6 12.796V3.204L11.481 8zm.659.753 5.48-4.796a1 1 0 0 0 0-1.506L6.66 2.451C6.011 1.885 5 2.345 5 3.204v9.592a1 1 0 0 0 1.659.753"/>
+            </svg>
+
+            <svg xmlns="http://www.w3.org/2000/svg"  onclick="prevPage2()" id="leftbtn2" width="35" height="35" fill="currentColor" class="bi bi-caret-left "  style="display: none" viewBox="0 0 16 16">
+            <path d="M10 12.796V3.204L4.519 8zm-.659.753-5.48-4.796a1 1 0 0 1 0-1.506l5.48-4.796A1 1 0 0 1 11 3.204v9.592a1 1 0 0 1-1.659.753"/>
+            </svg>
+                        
+            <svg xmlns="http://www.w3.org/2000/svg" width="35" onclick="nextPage2()" id="rightbtn2" height="35" fill="currentColor" class="bi bi-caret-right"  style="display: none" viewBox="0 0 16 16">
+            <path d="M6 12.796V3.204L11.481 8zm.659.753 5.48-4.796a1 1 0 0 0 0-1.506L6.66 2.451C6.011 1.885 5 2.345 5 3.204v9.592a1 1 0 0 0 1.659.753"/>
+            </svg>
+
+            <a href="#top5">
+                <svg xmlns="http://www.w3.org/2000/svg"  width="35" height="35" id="arrow" fill="currentColor" class="bi bi-chevron-up" viewBox="0 0 16 16">
+                <path fill-rule="evenodd" d="M7.646 4.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1-.708.708L8 5.707l-5.646 5.647a.5.5 0 0 1-.708-.708z"/>
+                </svg>
+            </a>
+
+           
+
+    </body>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="movie3.js"></script>
+</html>

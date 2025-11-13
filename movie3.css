@@ -1,0 +1,171 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(to right, #19113a, #44357a);
+    
+}
+.title{
+    font-size: 30px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    color: rgb(255, 255, 255);
+    top:70px;
+    left:220px;
+    position:absolute;
+}
+#template1{
+    margin-top: 90px;
+}
+
+#modal2 .modal-content {
+  background-color: #35025c;
+  color:white
+}
+.form-text{
+    color:white;
+}
+
+#modal .modal-content {
+  background-color: #35025c;
+  color:white
+}
+
+.card{
+    max-width: 220px;
+    margin: 0 auto;  
+}
+
+#search{
+    position:absolute;
+    right:18px;
+    top:5px;
+}
+
+.nav-sidebar {
+  margin-top: 100px; 
+  position: fixed;
+}
+
+.nav-sidebar .nav-link.active {
+  background-color: transparent !important;
+  color: #ffffff !important; 
+}
+.user2{
+  color:white;
+  position: fixed;
+  top:70px;
+  right:50px;
+}
+#profil{
+  position: fixed;
+  top:60px;
+  right: 200px;
+} 
+.custom-modal {
+  background-color: #1c1c1c;
+  color: #fff;
+  border-radius: 12px;
+}
+
+.poster-img {
+  width: 40%;
+  border-radius: 10px;
+  
+}
+
+.modal-text {
+  flex: 1;
+}
+
+.overview-text {
+  max-height: 250px;
+  overflow-y: auto;
+  padding-right: 10px;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+}
+
+#overview .modal-content {
+  background-color: #3d3a3a; 
+  color: #fff; 
+}
+
+#login15{
+  cursor:pointer;
+}
+
+.button{
+  float:right;
+  cursor:pointer;
+  border: none;       
+  background: transparent; 
+  box-shadow: none;  
+}
+
+.btn-close {
+  filter: brightness(0) invert(1);
+}
+
+#rightbtn{
+  filter: brightness(0) invert(1);
+  position: absolute;
+  left:50%;
+}
+#leftbtn{
+  filter: brightness(0) invert(1);
+  position: absolute;
+  left:47%;
+}
+
+#rightbtn2{
+  filter: brightness(0) invert(1);
+  position: absolute;
+  left:50%;
+}
+#leftbtn2{
+  filter: brightness(0) invert(1);
+  position: absolute;
+  left:47%;
+}
+
+#trend1{
+  cursor:pointer;
+}
+#trend2{
+  cursor:pointer;
+}
+#trend3{
+  cursor:pointer;
+}
+.dropdown-item{
+  cursor:pointer;
+}
+#arrow{
+  position:absolute;
+  right: 5px;
+  filter: brightness(0) invert(1);
+}
+#offcanvasExample{
+  background-color: #000000;
+}
+
+#offcanvasExampleLabel{
+  color: #ffffff;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  font-size: 25px;
+}
+.offcanvas-body{
+  background-color: rgb(31, 27, 78);
+}
+#addFavorites{
+  cursor:pointer;
+}
+#favoritesContainer{
+  text-align: center;
+  width:400px;
+  margin: 0 auto;
+}
+.hidden-heart {
+  display: none;
+}
+.spinerLoader{
+  margin: 0 auto;
+}
