@@ -1,4 +1,4 @@
-const API="fc7e70d75e98a10dfa5c270f4df76085";
+const API=
 const BASE_URL="https://api.themoviedb.org/3";
 
 let spinner=false;
